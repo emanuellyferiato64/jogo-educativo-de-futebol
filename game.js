@@ -314,5 +314,37 @@ function prepararCobranca() {
     elGoleiro.style.left = ladoEsquerdo ? "45%" : "55%";
     elGoleiro.style.transform = `translateX(-50%) translateY(-18px) rotate(${inclinacaoDefesa}) scale(0.75)`;
   }
-  elGoleiro.style.left = "50%";
-  elGoleiro.style.transform = "translateX(-50%) translateY(0) rotate(0deg) scale(0.75)";
+  const canvas = document.getElementById('meuCanvas');
+const ctx = canvas.getContext('2d');
+
+let goleiro = {
+  x: 175,
+  y: 70,
+  largura: 50,
+  altura: 80,
+  destinoX: 175,
+  velocidade: 8
+};
+
+// Chame esta função no momento do chute
+function escolherCanto() {
+  const opcoes =; // Esquerda, Meio, Direita
+  goleiro.destinoX = opcoes[Math.floor(Math.random() * opcoes.length)];
+}
+
+// Loop principal do jogo
+function atualizarJogo() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Move o goleiro suavemente até o destinoX
+  if (goleiro.x < goleiro.destinoX) {
+    goleiro.x = Math.min(goleiro.x + goleiro.velocidade, goleiro.destinoX);
+  } else if (goleiro.x > goleiro.destinoX) {
+    goleiro.x = Math.max(goleiro.x - goleiro.velocidade, goleiro.destinoX);
+  }
+
+  // Desenha o goleiro
+  ctx.fillStyle = 'blue';
+  ctx.fillRect(goleiro.x, goleiro.y, goleiro.largura, goleiro.altura);
+
+  requestAnimationFrame(atualizarJogo);

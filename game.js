@@ -348,3 +348,31 @@ function atualizarJogo() {
   ctx.fillRect(goleiro.x, goleiro.y, goleiro.largura, goleiro.altura);
 
   requestAnimationFrame(atualizarJogo);
+  const elBola = document.getElementById("bola-campo");
+  const elGoleiro = document.getElementById("boneco-goleiro");
+  const ladoEsquerdo = Math.random() < 0.5;
+  const cantoGol = ladoEsquerdo ? "42%" : "58%";
+
+  if (foiGol) {
+    // Bola entra bem dentro da rede da trave mais larga
+    elBola.style.bottom = "82px";
+    elBola.style.left = cantoGol;
+    elBola.style.transform = "translateX(-50%) scale(0.75)";
+
+    // Goleiro pula para o canto oposto
+    const cantoGoleiro = ladoEsquerdo ? "62%" : "38%";
+    const inclinacao = ladoEsquerdo ? "65deg" : "-65deg";
+    elGoleiro.style.left = cantoGoleiro;
+    elGoleiro.style.transform = `translateX(-50%) translateY(-22px) rotate(${inclinacao}) scale(0.75)`;
+  } else {
+    // Bola sai bem longe das traves
+    const cantoFora = ladoEsquerdo ? "12%" : "88%";
+    elBola.style.bottom = "95px";
+    elBola.style.left = cantoFora;
+    elBola.style.transform = "translateX(-50%) scale(0.65)";
+
+    // Goleiro pula no meio/canto defendendo
+    const inclinacaoDefesa = ladoEsquerdo ? "-45deg" : "45deg";
+    elGoleiro.style.left = ladoEsquerdo ? "42%" : "58%";
+    elGoleiro.style.transform = `translateX(-50%) translateY(-18px) rotate(${inclinacaoDefesa}) scale(0.75)`;
+  }

@@ -110,45 +110,45 @@ function gerarSvgJogador(visual, mostrarLuvas) {
   const chuteira = OPCOES_CHUTEIRA[visual.chuteira];
   const luva = OPCOES_LUVA[visual.luva];
 
-  let desenhoCabelo = `<path d="M26 22 Q40 8 54 22 Z" fill="${cabelo.cor}" />`;
+  let desenhoCabelo = '<path d="M26 22 Q40 8 54 22 Z" fill="' + cabelo.cor + '" />';
   if (cabelo.estilo === "moicano") {
-    desenhoCabelo = `<polygon points="36,6 44,6 42,20 38,20" fill="${cabelo.cor}" />`;
+    desenhoCabelo = '<polygon points="36,6 44,6 42,20 38,20" fill="' + cabelo.cor + '" />';
   } else if (cabelo.estilo === "black") {
-    desenhoCabelo = `<circle cx="40" cy="20" r="16" fill="${cabelo.cor}" />`;
+    desenhoCabelo = '<circle cx="40" cy="20" r="16" fill="' + cabelo.cor + '" />';
   } else if (cabelo.estilo === "coque") {
-    desenhoCabelo = `<circle cx="40" cy="10" r="7" fill="${cabelo.cor}" /><path d="M26 22 Q40 10 54 22 Z" fill="${cabelo.cor}" />`;
+    desenhoCabelo = '<circle cx="40" cy="10" r="7" fill="' + cabelo.cor + '" /><path d="M26 22 Q40 10 54 22 Z" fill="' + cabelo.cor + '" />';
   }
 
   const corMao = mostrarLuvas ? luva.cor : "#f1c27d";
 
-  return `
-    <svg width="76" height="100" viewBox="0 0 80 105" xmlns="http://www.w3.org/2000/svg">
-      ${desenhoCabelo}
-      <circle cx="40" cy="25" r="12" fill="#f1c27d" />
-      <circle cx="36" cy="24" r="1.8" fill="#0f172a" />
-      <circle cx="44" cy="24" r="1.8" fill="#0f172a" />
-      <rect x="24" y="38" width="32" height="28" rx="6" fill="${uniforme.camisa}" />
-      <rect x="13" y="40" width="9" height="20" rx="4" fill="${uniforme.camisa}" />
-      <rect x="58" y="40" width="9" height="20" rx="4" fill="${uniforme.camisa}" />
-      <circle cx="17" cy="62" r="5.5" fill="${corMao}" />
-      <circle cx="63" cy="62" r="5.5" fill="${corMao}" />
-      <rect x="25" y="65" width="30" height="15" rx="3" fill="${uniforme.calcao}" />
-      <rect x="27" y="80" width="9" height="14" fill="#f1c27d" />
-      <rect x="44" y="80" width="9" height="14" fill="#f1c27d" />
-      <rect x="23" y="92" width="15" height="7" rx="3" fill="${chuteira.cor}" />
-      <rect x="42" y="92" width="15" height="7" rx="3" fill="${chuteira.cor}" />
-    </svg>
-  `;
+  return (
+    '<svg width="76" height="100" viewBox="0 0 80 105" xmlns="http://www.w3.org/2000/svg">' +
+      desenhoCabelo +
+      '<circle cx="40" cy="25" r="12" fill="#f1c27d" />' +
+      '<circle cx="36" cy="24" r="1.8" fill="#0f172a" />' +
+      '<circle cx="44" cy="24" r="1.8" fill="#0f172a" />' +
+      '<rect x="24" y="38" width="32" height="28" rx="6" fill="' + uniforme.camisa + '" />' +
+      '<rect x="13" y="40" width="9" height="20" rx="4" fill="' + uniforme.camisa + '" />' +
+      '<rect x="58" y="40" width="9" height="20" rx="4" fill="' + uniforme.camisa + '" />' +
+      '<circle cx="17" cy="62" r="5.5" fill="' + corMao + '" />' +
+      '<circle cx="63" cy="62" r="5.5" fill="' + corMao + '" />' +
+      '<rect x="25" y="65" width="30" height="15" rx="3" fill="' + uniforme.calcao + '" />' +
+      '<rect x="27" y="80" width="9" height="14" fill="#f1c27d" />' +
+      '<rect x="44" y="80" width="9" height="14" fill="#f1c27d" />' +
+      '<rect x="23" y="92" width="15" height="7" rx="3" fill="' + chuteira.cor + '" />' +
+      '<rect x="42" y="92" width="15" height="7" rx="3" fill="' + chuteira.cor + '" />' +
+    '</svg>'
+  );
 }
 
 function gerarSvgBola(indiceBola, tamanho) {
   const bola = OPCOES_BOLA[indiceBola];
-  return `
-    <svg width="${tamanho}" height="${tamanho}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="20" cy="20" r="18" fill="${bola.fundo}" stroke="#0f172a" stroke-width="2" />
-      <polygon points="20,10 28,16 25,25 15,25 12,16" fill="${bola.detalhe}" />
-    </svg>
-  `;
+  return (
+    '<svg width="' + tamanho + '" height="' + tamanho + '" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="20" cy="20" r="18" fill="' + bola.fundo + '" stroke="#0f172a" stroke-width="2" />' +
+      '<polygon points="20,10 28,16 25,25 15,25 12,16" fill="' + bola.detalhe + '" />' +
+    '</svg>'
+  );
 }
 
 function atualizarPrevias() {
@@ -171,22 +171,22 @@ function gerarContaMatematica(numeroCobranca) {
     a = nivel === 1 ? aleatorio(5, 20) : nivel === 2 ? aleatorio(15, 45) : aleatorio(35, 85);
     b = nivel === 1 ? aleatorio(4, 15) : nivel === 2 ? aleatorio(12, 35) : aleatorio(25, 65);
     respostaCerta = a + b;
-    explicacao = `Somando ${a} + ${b}, chegamos exatamente em ${respostaCerta}.`;
+    explicacao = "Somando " + a + " + " + b + ", chegamos exatamente em " + respostaCerta + ".";
   } else if (operacao === "-") {
     b = nivel === 1 ? aleatorio(3, 15) : nivel === 2 ? aleatorio(10, 30) : aleatorio(20, 55);
     respostaCerta = nivel === 1 ? aleatorio(4, 18) : nivel === 2 ? aleatorio(12, 35) : aleatorio(18, 60);
     a = b + respostaCerta;
-    explicacao = `Subtraindo ${b} de ${a} (${a} - ${b}), sobram ${respostaCerta}.`;
+    explicacao = "Subtraindo " + b + " de " + a + " (" + a + " - " + b + "), sobram " + respostaCerta + ".";
   } else if (operacao === "×") {
     a = nivel === 1 ? aleatorio(2, 6) : nivel === 2 ? aleatorio(4, 9) : aleatorio(6, 12);
     b = nivel === 1 ? aleatorio(2, 7) : nivel === 2 ? aleatorio(5, 9) : aleatorio(6, 12);
     respostaCerta = a * b;
-    explicacao = `Multiplicando ${a} vezes ${b}, o resultado é ${respostaCerta}.`;
+    explicacao = "Multiplicando " + a + " vezes " + b + ", o resultado é " + respostaCerta + ".";
   } else {
     b = nivel === 1 ? aleatorio(2, 5) : nivel === 2 ? aleatorio(3, 8) : aleatorio(4, 11);
     respostaCerta = nivel === 1 ? aleatorio(2, 6) : nivel === 2 ? aleatorio(4, 9) : aleatorio(6, 12);
     a = b * respostaCerta;
-    explicacao = `Dividindo ${a} por ${b}, encontramos ${respostaCerta} (pois ${b} × ${respostaCerta} = ${a}).`;
+    explicacao = "Dividindo " + a + " por " + b + ", encontramos " + respostaCerta + " (pois " + b + " × " + respostaCerta + " = " + a + ").";
   }
 
   const opcoes = new Set([respostaCerta]);
@@ -198,10 +198,12 @@ function gerarContaMatematica(numeroCobranca) {
     }
   }
 
-  const listaOpcoes = Array.from(opcoes).sort(() => Math.random() - 0.5);
+  const listaOpcoes = Array.from(opcoes).sort(function() {
+    return Math.random() - 0.5;
+  });
 
   return {
-    texto: `${a} ${operacao} ${b} = ?`,
+    texto: a + " " + operacao + " " + b + " = ?",
     correta: respostaCerta,
     opcoes: listaOpcoes,
     explicacao: explicacao
@@ -251,14 +253,14 @@ function prepararCobranca() {
 
   const numeroPar = Math.ceil(estado.cobrancaAtual / 2);
   const textoRodada = estado.emAlternadas
-    ? `Alternadas • Cobrança ${numeroPar}`
-    : `Cobrança ${numeroPar} de 5`;
+    ? "Alternadas • Cobrança " + numeroPar
+    : "Cobrança " + numeroPar + " de 5";
 
   document.getElementById("indicador-rodada").textContent = textoRodada;
 
   const nomeBatedor = estado.quemChuta === 1 ? "Jogador 1" : (estado.modo === "robo" ? "Robô" : "Jogador 2");
   const nomeGoleiro = estado.quemChuta === 1 ? (estado.modo === "robo" ? "Robô" : "Jogador 2") : "Jogador 1";
-  document.getElementById("papel-turno").textContent = `${nomeBatedor} Chuta • ${nomeGoleiro} Defende`;
+  document.getElementById("papel-turno").textContent = nomeBatedor + " Chuta • " + nomeGoleiro + " Defende";
 
   const visualBatedor = estado.quemChuta === 1 ? estado.visualJ1 : estado.visualJ2;
   const visualGoleiro = estado.quemChuta === 1 ? estado.visualJ2 : estado.visualJ1;
@@ -272,7 +274,7 @@ function prepararCobranca() {
   elBola.innerHTML = gerarSvgBola(estado.bolaSelecionada, 24);
 
   elGoleiro.style.left = "50%";
-  elGoleiro.style.transform = "translateX(-50%) scale(0.75)";
+  elGoleiro.style.transform = "translateX(-50%) translateY(0) rotate(0deg) scale(0.75)";
   elBola.style.bottom = "22px";
   elBola.style.left = "50%";
   elBola.style.transform = "translateX(-50%) scale(1)";
@@ -281,8 +283,8 @@ function prepararCobranca() {
   const torcida = document.getElementById("torcida-faixa");
   torcida.classList.remove("torcida-agitada");
   balao.textContent = estado.quemChuta === 1
-    ? "📣 Torcida rival: Buuuu! Vai errar!"
-    : "📣 Sua torcida: Defende! Defende!";
+    ? "Torcida rival: Buuuu! Vai errar!"
+    : "Sua torcida: Defende! Defende!";
 
   estado.contaAtual = gerarContaMatematica(estado.cobrancaAtual);
   document.getElementById("expressao-matematica").textContent = estado.contaAtual.texto;
@@ -298,12 +300,12 @@ function prepararCobranca() {
     renderizarBotoesResposta("botoes-j2", 2);
   } else {
     const tempoRoboMs = aleatorio(2400, 4200);
-    estado.timerRobo = setTimeout(() => {
+    estado.timerRobo = setTimeout(function() {
       if (!estado.jogadaEncerrada) {
         const roboAcerta = Math.random() < 0.8;
         const escolhaRobo = roboAcerta
           ? estado.contaAtual.correta
-          : estado.contaAtual.opcoes.find(n => n !== estado.contaAtual.correta);
+          : estado.contaAtual.opcoes.find(function(n) { return n !== estado.contaAtual.correta; });
         processarResposta(2, escolhaRobo);
       }
     }, tempoRoboMs);
@@ -316,12 +318,14 @@ function prepararCobranca() {
 function renderizarBotoesResposta(idConteiner, numeroJogador) {
   const conteiner = document.getElementById(idConteiner);
   conteiner.innerHTML = "";
-  estado.contaAtual.opcoes.forEach((valor) => {
+  estado.contaAtual.opcoes.forEach(function(valor) {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "botao-resposta";
     botao.textContent = valor;
-    botao.addEventListener("click", () => processarResposta(numeroJogador, valor));
+    botao.addEventListener("click", function() {
+      processarResposta(numeroJogador, valor);
+    });
     conteiner.appendChild(botao);
   });
 }
@@ -358,13 +362,13 @@ function processarResposta(jogadorQueClicou, valorEscolhido) {
   if (acertouConta) {
     foiGol = jogadorQueClicou === estado.quemChuta;
     motivo = foiGol
-      ? `${nomeClicou} acertou a conta primeiro e mandou no ângulo!`
-      : `${nomeClicou} acertou a conta primeiro e fez uma defesaça!`;
+      ? nomeClicou + " acertou a conta primeiro e mandou no ângulo!"
+      : nomeClicou + " acertou a conta primeiro e fez uma defesaça!";
   } else {
     foiGol = jogadorQueClicou !== estado.quemChuta;
     motivo = jogadorQueClicou === estado.quemChuta
-      ? `${nomeClicou} clicou no número errado (${valorEscolhido}) e isolou a bola!`
-      : `${nomeClicou} clicou no número errado (${valorEscolhido}) e pulou para o lado errado!`;
+      ? nomeClicou + " clicou no número errado (" + valorEscolhido + ") e isolou a bola!"
+      : nomeClicou + " clicou no número errado (" + valorEscolhido + ") e pulou para o lado errado!";
   }
 
   finalizarCobranca(foiGol, motivo);
@@ -374,7 +378,9 @@ function finalizarCobranca(foiGol, textoMotivo) {
   estado.jogadaEncerrada = true;
   clearTimeout(estado.timerRobo);
 
-  document.querySelectorAll(".botao-resposta").forEach(b => b.disabled = true);
+  document.querySelectorAll(".botao-resposta").forEach(function(b) {
+    b.disabled = true;
+  });
 
   if (estado.quemChuta === 1) {
     if (foiGol) estado.golsJ1++;
@@ -386,19 +392,27 @@ function finalizarCobranca(foiGol, textoMotivo) {
 
   const elBola = document.getElementById("bola-campo");
   const elGoleiro = document.getElementById("boneco-goleiro");
-  const canto = Math.random() < 0.5 ? "44%" : "56%";
+  const ladoEsquerdo = Math.random() < 0.5;
+  const cantoGol = ladoEsquerdo ? "42%" : "58%";
 
   if (foiGol) {
-    elBola.style.bottom = "116px";
-    elBola.style.left = canto;
+    elBola.style.bottom = "82px";
+    elBola.style.left = cantoGol;
     elBola.style.transform = "translateX(-50%) scale(0.75)";
-    elGoleiro.style.left = canto === "44%" ? "68%" : "32%";
+
+    const cantoGoleiro = ladoEsquerdo ? "62%" : "38%";
+    const inclinacao = ladoEsquerdo ? "65deg" : "-65deg";
+    elGoleiro.style.left = cantoGoleiro;
+    elGoleiro.style.transform = "translateX(-50%) translateY(-22px) rotate(" + inclinacao + ") scale(0.75)";
   } else {
-    const cantoFora = Math.random() < 0.5 ? "22%" : "78%";
-    elBola.style.bottom = "128px";
+    const cantoFora = ladoEsquerdo ? "12%" : "88%";
+    elBola.style.bottom = "95px";
     elBola.style.left = cantoFora;
     elBola.style.transform = "translateX(-50%) scale(0.65)";
-    elGoleiro.style.left = "50%";
+
+    const inclinacaoDefesa = ladoEsquerdo ? "-45deg" : "45deg";
+    elGoleiro.style.left = ladoEsquerdo ? "42%" : "58%";
+    elGoleiro.style.transform = "translateX(-50%) translateY(-18px) rotate(" + inclinacaoDefesa + ") scale(0.75)";
   }
 
   const balao = document.getElementById("balao-torcida");
@@ -408,10 +422,10 @@ function finalizarCobranca(foiGol, textoMotivo) {
   const j1SeDeuBem = (estado.quemChuta === 1 && foiGol) || (estado.quemChuta === 2 && !foiGol);
   if (j1SeDeuBem) {
     tocarSom("gol");
-    balao.textContent = "🎉 SUA TORCIDA EXPLODE: GOOOOOL / DEFENDEU!";
+    balao.textContent = "SUA TORCIDA EXPLODE: GOOOOOL / DEFENDEU!";
   } else {
     tocarSom("vaia");
-    balao.textContent = "📣 Torcida adversária comemora e vaia!";
+    balao.textContent = "Torcida adversaria comemora e vaia!";
   }
 
   atualizarPlacarVisual();
@@ -423,8 +437,8 @@ function finalizarCobranca(foiGol, textoMotivo) {
   caixa.classList.remove("escondido", "erro");
   if (!j1SeDeuBem) caixa.classList.add("erro");
 
-  titulo.textContent = foiGol ? "⚽ GOOOOOL!" : "🧤 DEFENDEU / PARA FORA!";
-  explicacao.textContent = `${textoMotivo} ${estado.contaAtual.explicacao}`;
+  titulo.textContent = foiGol ? "GOOOOOL!" : "DEFENDEU / PARA FORA!";
+  explicacao.textContent = textoMotivo + " " + estado.contaAtual.explicacao;
 
   avisarAlturaPortal();
 }
@@ -482,14 +496,14 @@ function encerrarPartida() {
   const venceuJ1 = estado.golsJ1 > estado.golsJ2;
 
   document.getElementById("titulo-vencedor").textContent = venceuJ1
-    ? "🏆 Vitória do Jogador 1!"
-    : `🏆 Vitória de ${nomeJ2}!`;
+    ? "Vitória do Jogador 1!"
+    : "Vitória de " + nomeJ2 + "!";
 
   document.getElementById("resumo-placar-final").textContent =
-    `Placar Final: Jogador 1 (${estado.golsJ1}) x (${estado.golsJ2}) ${nomeJ2}`;
+    "Placar Final: Jogador 1 (" + estado.golsJ1 + ") x (" + estado.golsJ2 + ") " + nomeJ2;
 
   document.getElementById("estatisticas-finais").textContent =
-    `Jogador 1 acertou ${estado.acertosContaJ1} de ${estado.totalTentativasJ1} contas respondidas.`;
+    "Jogador 1 acertou " + estado.acertosContaJ1 + " de " + estado.totalTentativasJ1 + " contas respondidas.";
 
   const tempoEmMs = Date.now() - estado.tempoInicio;
   const pontosFinais = estado.golsJ1 * 20 + estado.acertosContaJ1 * 10;
@@ -507,7 +521,9 @@ function encerrarPartida() {
 }
 
 function mostrarTela(idTela) {
-  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
+  document.querySelectorAll(".tela").forEach(function(t) {
+    t.classList.remove("ativa");
+  });
   document.getElementById(idTela).classList.add("ativa");
 }
 
@@ -516,7 +532,7 @@ function avisarAlturaPortal() {
   window.parent.postMessage({ type: "vrgame:resize", height: altura }, "*");
 }
 
-window.addEventListener("message", (evento) => {
+window.addEventListener("message", function(evento) {
   const dados = evento.data;
   if (!dados || typeof dados !== "object") return;
 
@@ -530,18 +546,18 @@ window.addEventListener("message", (evento) => {
 
   if (dados.type === "vrgame:fullscreen") {
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen().catch(function() {});
     }
   }
 });
 
 window.addEventListener("resize", avisarAlturaPortal);
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function() {
   const btnRobo = document.getElementById("modo-robo");
   const btnAmigos = document.getElementById("modo-amigos");
 
-  btnRobo.addEventListener("click", () => {
+  btnRobo.addEventListener("click", function() {
     estado.modo = "robo";
     btnRobo.classList.add("selecionado");
     btnAmigos.classList.remove("selecionado");
@@ -549,7 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tocarSom("clique");
   });
 
-  btnAmigos.addEventListener("click", () => {
+  btnAmigos.addEventListener("click", function() {
     estado.modo = "amigos";
     btnAmigos.classList.add("selecionado");
     btnRobo.classList.remove("selecionado");
@@ -557,8 +573,8 @@ document.addEventListener("DOMContentLoaded", () => {
     tocarSom("clique");
   });
 
-  document.querySelectorAll(".botao-opcao[data-jogador]").forEach((botao) => {
-    botao.addEventListener("click", () => {
+  document.querySelectorAll(".botao-opcao[data-jogador]").forEach(function(botao) {
+    botao.addEventListener("click", function() {
       const numJogador = botao.getAttribute("data-jogador");
       const item = botao.getAttribute("data-item");
       const visualAlvo = numJogador === "1" ? estado.visualJ1 : estado.visualJ2;
@@ -576,26 +592,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("botao-trocar-bola").addEventListener("click", () => {
+  document.getElementById("botao-trocar-bola").addEventListener("click", function() {
     estado.bolaSelecionada = (estado.bolaSelecionada + 1) % OPCOES_BOLA.length;
     atualizarPrevias();
     tocarSom("clique");
   });
 
-  document.getElementById("botao-tema").addEventListener("click", () => {
+  document.getElementById("botao-tema").addEventListener("click", function() {
     document.body.classList.toggle("tema-claro");
     const claroAtivo = document.body.classList.contains("tema-claro");
     document.getElementById("botao-tema").textContent = claroAtivo ? "🌙" : "☀️";
   });
 
-  document.getElementById("botao-som").addEventListener("click", () => {
+  document.getElementById("botao-som").addEventListener("click", function() {
     estado.somAtivo = !estado.somAtivo;
     document.getElementById("botao-som").textContent = estado.somAtivo ? "🔊" : "🔇";
   });
 
   document.getElementById("botao-iniciar").addEventListener("click", iniciarPartida);
   document.getElementById("botao-proxima").addEventListener("click", avancarDisputa);
-  document.getElementById("botao-jogar-novamente").addEventListener("click", () => {
+  document.getElementById("botao-jogar-novamente").addEventListener("click", function() {
     mostrarTela("tela-inicio");
     avisarAlturaPortal();
   });

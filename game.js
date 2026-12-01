@@ -272,7 +272,7 @@ function prepararCobranca() {
   elBola.innerHTML = gerarSvgBola(estado.bolaSelecionada, 24);
 
   elGoleiro.style.left = "50%";
-  elGoleiro.style.transform = "translateX(-50%) translateY(0) rotate(0deg) scale(0.75)";
+  elGoleiro.style.transform = "translateX(-50%) scale(0.75)";
   elBola.style.bottom = "22px";
   elBola.style.left = "50%";
   elBola.style.transform = "translateX(-50%) scale(1)";
@@ -382,3 +382,226 @@ function finalizarCobranca(foiGol, textoMotivo) {
   } else {
     if (foiGol) estado.golsJ2++;
     estado.historicoJ2.push(foiGol);
+  }
+
+  const elBola = document.getElementById("bola-campo");
+  const elGoleiro = document.getElementById("boneco-goleiro");
+  const canto = Math.random() < 0.5 ? "44%" : "56%";
+
+  if (foiGol) {
+    elBola.style.bottom = "116px";
+    elBola.style.left = canto;
+    elBola.style.transform = "translateX(-50%) scale(0.75)";
+    elGoleiro.style.left = canto === "44%" ? "68%" : "32%";
+  } else {
+    const cantoFora = Math.random() < 0.5 ? "22%" : "78%";
+    elBola.style.bottom = "128px";
+    elBola.style.left = cantoFora;
+    elBola.style.transform = "translateX(-50%) scale(0.65)";
+    elGoleiro.style.left = "50%";
+  }
+
+  const balao = document.getElementById("balao-torcida");
+  const torcida = document.getElementById("torcida-faixa");
+  torcida.classList.add("torcida-agitada");
+
+  const j1SeDeuBem = (estado.quemChuta === 1 && foiGol) || (estado.quemChuta === 2 && !foiGol);
+  if (j1SeDeuBem) {
+    tocarSom("gol");
+    balao.textContent = "🎉 SUA TORCIDA EXPLODE: GOOOOOL / DEFENDEU!";
+  } else {
+    tocarSom("vaia");
+    balao.textContent = "📣 Torcida adversária comemora e vaia!";
+  }
+
+  atualizarPlacarVisual();
+
+  const caixa = document.getElementById("caixa-feedback");
+  const titulo = document.getElementById("titulo-feedback");
+  const explicacao = document.getElementById("explicacao-feedback");
+
+  caixa.classList.remove("escondido", "erro");
+  if (!j1SeDeuBem) caixa.classList.add("erro");
+
+  titulo.textContent = foiGol ? "⚽ GOOOOOL!" : "🧤 DEFENDEU / PARA FORA!";
+  explicacao.textContent = `${textoMotivo} ${estado.contaAtual.explicacao}`;
+
+  avisarAlturaPortal();
+}
+
+function atualizarPlacarVisual() {
+  document.getElementById("gols-j1").textContent = estado.golsJ1;
+  document.getElementById("gols-j2").textContent = estado.golsJ2;
+
+  desenharBolinhas("bolinhas-j1", estado.historicoJ1);
+  desenharBolinhas("bolinhas-j2", estado.historicoJ2);
+}
+
+function desenharBolinhas(idElemento, lista) {
+  const el = document.getElementById(idElemento);
+  el.innerHTML = "";
+  const totalExibir = Math.max(5, lista.length);
+  for (let i = 0; i < totalExibir; i++) {
+    const bolinha = document.createElement("span");
+    bolinha.className = "bolinha";
+    if (i < lista.length) {
+      bolinha.classList.add(lista[i] ? "gol" : "erro");
+    }
+    el.appendChild(bolinha);
+  }
+}
+
+function avancarDisputa() {
+  tocarSom("clique");
+
+  const parCompleto = estado.cobrancaAtual % 2 === 0;
+
+  if (estado.cobrancaAtual >= 10 && parCompleto) {
+    if (estado.golsJ1 !== estado.golsJ2) {
+      encerrarPartida();
+      return;
+    } else {
+      estado.emAlternadas = true;
+    }
+  } else if (estado.cobrancaAtual < 10) {
+    const restantesJ1 = 5 - estado.historicoJ1.length;
+    const restantesJ2 = 5 - estado.historicoJ2.length;
+    if (estado.golsJ1 > estado.golsJ2 + restantesJ2 || estado.golsJ2 > estado.golsJ1 + restantesJ1) {
+      encerrarPartida();
+      return;
+    }
+  }
+
+  estado.cobrancaAtual++;
+  prepararCobranca();
+}
+
+function encerrarPartida() {
+  mostrarTela("tela-fim");
+  const nomeJ2 = estado.modo === "robo" ? "Robô" : "Jogador 2";
+  const venceuJ1 = estado.golsJ1 > estado.golsJ2;
+
+  document.getElementById("titulo-vencedor").textContent = venceuJ1
+    ? "🏆 Vitória do Jogador 1!"
+    : `🏆 Vitória de ${nomeJ2}!`;
+
+  document.getElementById("resumo-placar-final").textContent =
+    `Placar Final: Jogador 1 (${estado.golsJ1}) x (${estado.golsJ2}) ${nomeJ2}`;
+
+  document.getElementById("estatisticas-finais").textContent =
+    `Jogador 1 acertou ${estado.acertosContaJ1} de ${estado.totalTentativasJ1} contas respondidas.`;
+
+  const tempoEmMs = Date.now() - estado.tempoInicio;
+  const pontosFinais = estado.golsJ1 * 20 + estado.acertosContaJ1 * 10;
+  const maximoPontos = 200;
+
+  window.parent.postMessage({
+    type: "vrgame:finish",
+    score: Math.min(pontosFinais, maximoPontos),
+    maxScore: maximoPontos,
+    timeMs: tempoEmMs,
+    detail: { jogo: "penalti-relampago" }
+  }, "*");
+
+  avisarAlturaPortal();
+}
+
+function mostrarTela(idTela) {
+  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
+  document.getElementById(idTela).classList.add("ativa");
+}
+
+function avisarAlturaPortal() {
+  const altura = document.documentElement.scrollHeight;
+  window.parent.postMessage({ type: "vrgame:resize", height: altura }, "*");
+}
+
+window.addEventListener("message", (evento) => {
+  const dados = evento.data;
+  if (!dados || typeof dados !== "object") return;
+
+  if (dados.type === "vrgame:theme") {
+    if (dados.theme === "light" || dados.theme === "claro") {
+      document.body.classList.add("tema-claro");
+    } else {
+      document.body.classList.remove("tema-claro");
+    }
+  }
+
+  if (dados.type === "vrgame:fullscreen") {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+});
+
+window.addEventListener("resize", avisarAlturaPortal);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btnRobo = document.getElementById("modo-robo");
+  const btnAmigos = document.getElementById("modo-amigos");
+
+  btnRobo.addEventListener("click", () => {
+    estado.modo = "robo";
+    btnRobo.classList.add("selecionado");
+    btnAmigos.classList.remove("selecionado");
+    document.getElementById("titulo-j2").textContent = "Robô Rival";
+    tocarSom("clique");
+  });
+
+  btnAmigos.addEventListener("click", () => {
+    estado.modo = "amigos";
+    btnAmigos.classList.add("selecionado");
+    btnRobo.classList.remove("selecionado");
+    document.getElementById("titulo-j2").textContent = "Jogador 2 (Amigo)";
+    tocarSom("clique");
+  });
+
+  document.querySelectorAll(".botao-opcao[data-jogador]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const numJogador = botao.getAttribute("data-jogador");
+      const item = botao.getAttribute("data-item");
+      const visualAlvo = numJogador === "1" ? estado.visualJ1 : estado.visualJ2;
+
+      const limites = {
+        cabelo: OPCOES_CABELO.length,
+        uniforme: OPCOES_UNIFORME.length,
+        chuteira: OPCOES_CHUTEIRA.length,
+        luva: OPCOES_LUVA.length
+      };
+
+      visualAlvo[item] = (visualAlvo[item] + 1) % limites[item];
+      atualizarPrevias();
+      tocarSom("clique");
+    });
+  });
+
+  document.getElementById("botao-trocar-bola").addEventListener("click", () => {
+    estado.bolaSelecionada = (estado.bolaSelecionada + 1) % OPCOES_BOLA.length;
+    atualizarPrevias();
+    tocarSom("clique");
+  });
+
+  document.getElementById("botao-tema").addEventListener("click", () => {
+    document.body.classList.toggle("tema-claro");
+    const claroAtivo = document.body.classList.contains("tema-claro");
+    document.getElementById("botao-tema").textContent = claroAtivo ? "🌙" : "☀️";
+  });
+
+  document.getElementById("botao-som").addEventListener("click", () => {
+    estado.somAtivo = !estado.somAtivo;
+    document.getElementById("botao-som").textContent = estado.somAtivo ? "🔊" : "🔇";
+  });
+
+  document.getElementById("botao-iniciar").addEventListener("click", iniciarPartida);
+  document.getElementById("botao-proxima").addEventListener("click", avancarDisputa);
+  document.getElementById("botao-jogar-novamente").addEventListener("click", () => {
+    mostrarTela("tela-inicio");
+    avisarAlturaPortal();
+  });
+
+  atualizarPrevias();
+
+  window.parent.postMessage({ type: "vrgame:ready" }, "*");
+  avisarAlturaPortal();
+});

@@ -286,3 +286,33 @@ function prepararCobranca() {
 
   estado.contaAtual = gerarContaMatematica(estado.cobrancaAtual);
   document.getElementById("expressao-matem
+    const elBola = document.getElementById("bola-campo");
+  const elGoleiro = document.getElementById("boneco-goleiro");
+  const ladoEsquerdo = Math.random() < 0.5;
+  const cantoGol = ladoEsquerdo ? "45%" : "55%";
+
+  if (foiGol) {
+    // Bola entra DENTRO da rede (altura 78px fica abaixo do travessão)
+    elBola.style.bottom = "78px";
+    elBola.style.left = cantoGol;
+    elBola.style.transform = "translateX(-50%) scale(0.7)";
+
+    // Goleiro PULA (sobe e inclina) para o lado oposto do chute
+    const cantoGoleiro = ladoEsquerdo ? "58%" : "42%";
+    const inclinacao = ladoEsquerdo ? "65deg" : "-65deg";
+    elGoleiro.style.left = cantoGoleiro;
+    elGoleiro.style.transform = `translateX(-50%) translateY(-22px) rotate(${inclinacao}) scale(0.75)`;
+  } else {
+    // Bola vai para fora ou é defendida
+    const cantoFora = ladoEsquerdo ? "22%" : "78%";
+    elBola.style.bottom = "95px";
+    elBola.style.left = cantoFora;
+    elBola.style.transform = "translateX(-50%) scale(0.65)";
+
+    // Goleiro pula no meio/lado defendendo
+    const inclinacaoDefesa = ladoEsquerdo ? "-45deg" : "45deg";
+    elGoleiro.style.left = ladoEsquerdo ? "45%" : "55%";
+    elGoleiro.style.transform = `translateX(-50%) translateY(-18px) rotate(${inclinacaoDefesa}) scale(0.75)`;
+  }
+  elGoleiro.style.left = "50%";
+  elGoleiro.style.transform = "translateX(-50%) translateY(0) rotate(0deg) scale(0.75)";

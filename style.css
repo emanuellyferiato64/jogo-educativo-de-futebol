@@ -152,15 +152,7 @@ body {
   gap: 10px;
 }
 
-.visual-previa {
-  width: 90px;
-  height: 115px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.visual-previa-bola {
+.visual-previa, .visual-previa-bola {
   width: 90px;
   height: 115px;
   display: flex;
@@ -358,7 +350,7 @@ body {
 .trave {
   position: absolute;
   top: -36px;
-  width: 170px;
+  width: 280px;
   height: 54px;
   border: 4px solid #ffffff;
   border-bottom: none;
@@ -378,7 +370,7 @@ body {
 
 .boneco-campo.batedor {
   bottom: 4px;
-  left: 26%;
+  left: 22%;
   transform: scale(0.85);
 }
 
@@ -528,13 +520,4 @@ body {
   .expressao {
     font-size: 1.75rem;
   }
-}
-.trave {
-  position: absolute;
-  top: -36px;
-  width: 280px;
-  height: 54px;
-  border: 4px solid #ffffff;
-  border-bottom: none;
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.18), rgba(255,255,255,0.18) 4px, transparent 4px, transparent 8px);
 }

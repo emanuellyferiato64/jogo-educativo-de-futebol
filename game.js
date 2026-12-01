@@ -272,7 +272,7 @@ function prepararCobranca() {
   elBola.innerHTML = gerarSvgBola(estado.bolaSelecionada, 24);
 
   elGoleiro.style.left = "50%";
-  elGoleiro.style.transform = "translateX(-50%) scale(0.75)";
+  elGoleiro.style.transform = "translateX(-50%) translateY(0) rotate(0deg) scale(0.75)";
   elBola.style.bottom = "22px";
   elBola.style.left = "50%";
   elBola.style.transform = "translateX(-50%) scale(1)";
@@ -285,94 +285,100 @@ function prepararCobranca() {
     : "📣 Sua torcida: Defende! Defende!";
 
   estado.contaAtual = gerarContaMatematica(estado.cobrancaAtual);
-  document.getElementById("expressao-matem
-    const elBola = document.getElementById("bola-campo");
-  const elGoleiro = document.getElementById("boneco-goleiro");
-  const ladoEsquerdo = Math.random() < 0.5;
-  const cantoGol = ladoEsquerdo ? "45%" : "55%";
+  document.getElementById("expressao-matematica").textContent = estado.contaAtual.texto;
+  document.getElementById("caixa-feedback").classList.add("escondido");
 
-  if (foiGol) {
-    // Bola entra DENTRO da rede (altura 78px fica abaixo do travessão)
-    elBola.style.bottom = "78px";
-    elBola.style.left = cantoGol;
-    elBola.style.transform = "translateX(-50%) scale(0.7)";
+  document.getElementById("rotulo-botoes-j1").textContent =
+    estado.quemChuta === 1 ? "Jogador 1 (Chutar no Gol)" : "Jogador 1 (Defender Pênalti)";
+  document.getElementById("rotulo-botoes-j2").textContent =
+    estado.quemChuta === 2 ? "Jogador 2 (Chutar no Gol)" : "Jogador 2 (Defender Pênalti)";
 
-    // Goleiro PULA (sobe e inclina) para o lado oposto do chute
-    const cantoGoleiro = ladoEsquerdo ? "58%" : "42%";
-    const inclinacao = ladoEsquerdo ? "65deg" : "-65deg";
-    elGoleiro.style.left = cantoGoleiro;
-    elGoleiro.style.transform = `translateX(-50%) translateY(-22px) rotate(${inclinacao}) scale(0.75)`;
+  renderizarBotoesResposta("botoes-j1", 1);
+  if (estado.modo === "amigos") {
+    renderizarBotoesResposta("botoes-j2", 2);
   } else {
-    // Bola vai para fora ou é defendida
-    const cantoFora = ladoEsquerdo ? "22%" : "78%";
-    elBola.style.bottom = "95px";
-    elBola.style.left = cantoFora;
-    elBola.style.transform = "translateX(-50%) scale(0.65)";
-
-    // Goleiro pula no meio/lado defendendo
-    const inclinacaoDefesa = ladoEsquerdo ? "-45deg" : "45deg";
-    elGoleiro.style.left = ladoEsquerdo ? "45%" : "55%";
-    elGoleiro.style.transform = `translateX(-50%) translateY(-18px) rotate(${inclinacaoDefesa}) scale(0.75)`;
+    const tempoRoboMs = aleatorio(2400, 4200);
+    estado.timerRobo = setTimeout(() => {
+      if (!estado.jogadaEncerrada) {
+        const roboAcerta = Math.random() < 0.8;
+        const escolhaRobo = roboAcerta
+          ? estado.contaAtual.correta
+          : estado.contaAtual.opcoes.find(n => n !== estado.contaAtual.correta);
+        processarResposta(2, escolhaRobo);
+      }
+    }, tempoRoboMs);
   }
-  const canvas = document.getElementById('meuCanvas');
-const ctx = canvas.getContext('2d');
 
-let goleiro = {
-  x: 175,
-  y: 70,
-  largura: 50,
-  altura: 80,
-  destinoX: 175,
-  velocidade: 8
-};
-
-// Chame esta função no momento do chute
-function escolherCanto() {
-  const opcoes =; // Esquerda, Meio, Direita
-  goleiro.destinoX = opcoes[Math.floor(Math.random() * opcoes.length)];
+  atualizarPlacarVisual();
+  avisarAlturaPortal();
 }
 
-// Loop principal do jogo
-function atualizarJogo() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+function renderizarBotoesResposta(idConteiner, numeroJogador) {
+  const conteiner = document.getElementById(idConteiner);
+  conteiner.innerHTML = "";
+  estado.contaAtual.opcoes.forEach((valor) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "botao-resposta";
+    botao.textContent = valor;
+    botao.addEventListener("click", () => processarResposta(numeroJogador, valor));
+    conteiner.appendChild(botao);
+  });
+}
 
-  // Move o goleiro suavemente até o destinoX
-  if (goleiro.x < goleiro.destinoX) {
-    goleiro.x = Math.min(goleiro.x + goleiro.velocidade, goleiro.destinoX);
-  } else if (goleiro.x > goleiro.destinoX) {
-    goleiro.x = Math.max(goleiro.x - goleiro.velocidade, goleiro.destinoX);
+function processarResposta(jogadorQueClicou, valorEscolhido) {
+  if (estado.jogadaEncerrada) return;
+
+  const agora = performance.now();
+  const acertouConta = valorEscolhido === estado.contaAtual.correta;
+
+  if (jogadorQueClicou === 1) {
+    estado.totalTentativasJ1++;
+    if (acertouConta) estado.acertosContaJ1++;
   }
 
-  // Desenha o goleiro
-  ctx.fillStyle = 'blue';
-  ctx.fillRect(goleiro.x, goleiro.y, goleiro.largura, goleiro.altura);
+  if (estado.modo === "amigos") {
+    if (jogadorQueClicou === 1) estado.ultimoCliqueJ1 = { tempo: agora, certa: acertouConta };
+    if (jogadorQueClicou === 2) estado.ultimoCliqueJ2 = { tempo: agora, certa: acertouConta };
 
-  requestAnimationFrame(atualizarJogo);
-  const elBola = document.getElementById("bola-campo");
-  const elGoleiro = document.getElementById("boneco-goleiro");
-  const ladoEsquerdo = Math.random() < 0.5;
-  const cantoGol = ladoEsquerdo ? "42%" : "58%";
+    if (estado.ultimoCliqueJ1 && estado.ultimoCliqueJ2) {
+      const diferenca = Math.abs(estado.ultimoCliqueJ1.tempo - estado.ultimoCliqueJ2.tempo);
+      if (diferenca <= 80 && estado.ultimoCliqueJ1.certa && estado.ultimoCliqueJ2.certa) {
+        const batedorVenceuSorteio = Math.random() < 0.5;
+        finalizarCobranca(batedorVenceuSorteio, "Empate na velocidade! Na sorte de 50%, ");
+        return;
+      }
+    }
+  }
 
-  if (foiGol) {
-    // Bola entra bem dentro da rede da trave mais larga
-    elBola.style.bottom = "82px";
-    elBola.style.left = cantoGol;
-    elBola.style.transform = "translateX(-50%) scale(0.75)";
+  let foiGol = false;
+  let motivo = "";
+  const nomeClicou = jogadorQueClicou === 1 ? "Jogador 1" : (estado.modo === "robo" ? "O Robô" : "Jogador 2");
 
-    // Goleiro pula para o canto oposto
-    const cantoGoleiro = ladoEsquerdo ? "62%" : "38%";
-    const inclinacao = ladoEsquerdo ? "65deg" : "-65deg";
-    elGoleiro.style.left = cantoGoleiro;
-    elGoleiro.style.transform = `translateX(-50%) translateY(-22px) rotate(${inclinacao}) scale(0.75)`;
+  if (acertouConta) {
+    foiGol = jogadorQueClicou === estado.quemChuta;
+    motivo = foiGol
+      ? `${nomeClicou} acertou a conta primeiro e mandou no ângulo!`
+      : `${nomeClicou} acertou a conta primeiro e fez uma defesaça!`;
   } else {
-    // Bola sai bem longe das traves
-    const cantoFora = ladoEsquerdo ? "12%" : "88%";
-    elBola.style.bottom = "95px";
-    elBola.style.left = cantoFora;
-    elBola.style.transform = "translateX(-50%) scale(0.65)";
-
-    // Goleiro pula no meio/canto defendendo
-    const inclinacaoDefesa = ladoEsquerdo ? "-45deg" : "45deg";
-    elGoleiro.style.left = ladoEsquerdo ? "42%" : "58%";
-    elGoleiro.style.transform = `translateX(-50%) translateY(-18px) rotate(${inclinacaoDefesa}) scale(0.75)`;
+    foiGol = jogadorQueClicou !== estado.quemChuta;
+    motivo = jogadorQueClicou === estado.quemChuta
+      ? `${nomeClicou} clicou no número errado (${valorEscolhido}) e isolou a bola!`
+      : `${nomeClicou} clicou no número errado (${valorEscolhido}) e pulou para o lado errado!`;
   }
+
+  finalizarCobranca(foiGol, motivo);
+}
+
+function finalizarCobranca(foiGol, textoMotivo) {
+  estado.jogadaEncerrada = true;
+  clearTimeout(estado.timerRobo);
+
+  document.querySelectorAll(".botao-resposta").forEach(b => b.disabled = true);
+
+  if (estado.quemChuta === 1) {
+    if (foiGol) estado.golsJ1++;
+    estado.historicoJ1.push(foiGol);
+  } else {
+    if (foiGol) estado.golsJ2++;
+    estado.historicoJ2.push(foiGol);

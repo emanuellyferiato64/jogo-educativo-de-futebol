@@ -152,7 +152,15 @@ body {
   gap: 10px;
 }
 
-.visual-previa, .visual-previa-bola {
+.visual-previa {
+  width: 90px;
+  height: 115px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-previa-bola {
   width: 90px;
   height: 115px;
   display: flex;
@@ -350,7 +358,7 @@ body {
 .trave {
   position: absolute;
   top: -36px;
-  width: 280px;
+  width: 170px;
   height: 54px;
   border: 4px solid #ffffff;
   border-bottom: none;
@@ -370,7 +378,7 @@ body {
 
 .boneco-campo.batedor {
   bottom: 4px;
-  left: 22%;
+  left: 26%;
   transform: scale(0.85);
 }
 
